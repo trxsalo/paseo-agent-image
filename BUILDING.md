@@ -1,6 +1,6 @@
 # Paseo image with native provider CLIs and GitHub CLI
 
-This derived image keeps the official Paseo multi-architecture base pinned to the digest for Paseo `0.15.3`, verified on 2026-11-09. It installs Codex CLI `0.163.0`, Claude Code `2.1.306`, GitHub Copilot CLI `1.0.102`, OpenCode `2.1.2`, Pi `1.4.0`, Oh My Pi `18.12.6`, Antigravity CLI `1.4.4`, and GitHub CLI `2.103.0`. Muse Code's official launcher is pinned by SHA-256; a small wrapper stages it in the service user's writable `/home/paseo/.local/bin` on first use, where the launcher downloads the current stable Muse binary. This avoids adding several hundred megabytes to each image architecture.
+This derived image keeps the official Paseo multi-architecture base pinned to the digest for Paseo `0.15.3`, verified on 2026-11-09. It installs Codex CLI `0.163.0`, Claude Code `2.1.306`, GitHub Copilot CLI `1.0.102`, OpenCode `2.1.2`, Pi `1.4.0`, Oh My Pi `18.12.6`, Antigravity CLI `1.4.4`, and GitHub CLI `2.103.0`.
 
 The image can also install the Linux-compatible agents from the reviewed ACP catalog
 snapshot in `docker/acp-catalog.lock.json`, including Hermes `v0.22.4` with its ACP
@@ -136,7 +136,7 @@ If using the container console as root, first run `su - paseo`. A clipboard warn
 in a headless container does not prevent login: manually enter the displayed code
 at the displayed URL using your computer's browser.
 
-Run each provider CLI from the Docker host/container console as the `paseo` user and complete its own interactive sign-in. The installed command names are `codex`, `claude`, `copilot`, `opencode`, `pi`, `omp`, `agy`, `muse`, and `gh`. Do not copy host authentication directories into the container or put credentials in the image, Compose, or logs.
+Run each provider CLI from the Docker host/container console as the `paseo` user and complete its own interactive sign-in. The installed command names are `codex`, `claude`, `copilot`, `opencode`, `pi`, `omp`, `agy`, and `gh`. Do not copy host authentication directories into the container or put credentials in the image, Compose, or logs.
 
 To connect a GitHub repository, authenticate `gh` inside the container and clone into a new directory on the persistent workspace volume:
 

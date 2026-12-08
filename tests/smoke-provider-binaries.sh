@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-for cli in codex claude copilot opencode pi omp agy muse gh; do
+for cli in codex claude copilot opencode pi omp agy gh; do
   command -v "$cli" >/dev/null 2>&1 || {
     printf 'missing provider CLI: %s\n' "$cli" >&2
     exit 1
@@ -20,8 +20,5 @@ for cli in codex claude copilot opencode pi omp gh; do
 done
 
 test -x "$(command -v agy)"
-test -x "$(command -v muse)"
-sh -n "$(command -v muse)"
-bash -n /usr/local/share/paseo-muse-launcher.sh
 paseo-acp check
 printf 'provider_cli_smoke=passed\n'
