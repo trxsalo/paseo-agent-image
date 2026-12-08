@@ -1,6 +1,7 @@
 # paseo-agent-image
 
-Version-pinned Docker image for Paseo with native agent CLIs, GitHub CLI and Linux ACP agents.
+Version-pinned Docker image for Paseo with native agent CLIs, GitHub CLI and optional Linux ACP agents
+(none by default; opt in with `--build-arg ACP_AGENTS`).
 
 See [BUILDING.md](BUILDING.md) for builds and deployment, and
 [docs/acp-providers.md](docs/acp-providers.md) for ACP installation, activation,

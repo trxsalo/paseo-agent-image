@@ -85,14 +85,17 @@ de la fuente oficial. La cobertura de recetas habilitadas es 36/40 en AMD64 y
 
 ## Construir
 
-El build normal incluye todas las recetas compatibles, además de los agentes
-nativos existentes. Requiere descargar numerosos paquetes y binarios; el tamaño
-y el tiempo de construcción aumentan considerablemente.
+El build normal (`ACP_AGENTS=none`) instala solo los agentes nativos (Codex,
+Claude Code, Copilot, OpenCode y Pi) y ningún agente del catálogo ACP. Instalar
+todas las recetas compatibles añade unos 9 GB a la imagen y aumenta
+considerablemente el tiempo de construcción.
 
 ```bash
-docker build -t paseo-agent-clis:acp .
+docker build -t paseo-agent-clis .
 # Variante opcional para instalar solo algunos ACP:
 docker build --build-arg ACP_AGENTS=hermes,gemini,kimi -t paseo-agent-clis:acp-selected .
+# Variante con todas las recetas compatibles:
+docker build --build-arg ACP_AGENTS=all -t paseo-agent-clis:acp .
 ```
 
 Conservar `/home/paseo` y `/workspace` al recrear el contenedor. La instalación de

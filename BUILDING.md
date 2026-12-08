@@ -2,13 +2,15 @@
 
 This derived image keeps the official Paseo multi-architecture base pinned to the digest for Paseo `0.15.3`, verified on 2026-11-09. It installs Codex CLI `0.163.0`, Claude Code `2.1.306`, GitHub Copilot CLI `1.0.102`, OpenCode `2.1.2`, Pi `1.4.0`, Oh My Pi `18.12.6`, Antigravity CLI `1.4.4`, and GitHub CLI `2.103.0`. Muse Code's official launcher is pinned by SHA-256; a small wrapper stages it in the service user's writable `/home/paseo/.local/bin` on first use, where the launcher downloads the current stable Muse binary. This avoids adding several hundred megabytes to each image architecture.
 
-The image also installs the Linux-compatible agents from the reviewed ACP catalog
+The image can also install the Linux-compatible agents from the reviewed ACP catalog
 snapshot in `docker/acp-catalog.lock.json`, including Hermes `v0.22.4` with its ACP
 extra. See [ACP providers](docs/acp-providers.md) for the inventory, exclusions,
-authentication and `paseo-acp configure` commands. The default build installs entries
-with a compatible distribution, reviewed SHA-256 and complete dependency locks;
-unverified entries are reported as unavailable. `--build-arg ACP_AGENTS=hermes,gemini` builds a selected subset.
-Native agents and GitHub CLI remain installed in either case.
+authentication and `paseo-acp configure` commands. The default build installs no ACP
+catalog agents (`ACP_AGENTS=none`), because the full catalog adds about 9 GB to the image.
+`--build-arg ACP_AGENTS=hermes,gemini` builds a selected subset, and
+`--build-arg ACP_AGENTS=all` installs every entry with a compatible distribution,
+reviewed SHA-256 and complete dependency locks; unverified entries are reported as
+unavailable. Native agents and GitHub CLI remain installed in every case.
 
 Native and ACP npm dependencies use committed complete lockfiles. Python tools
 use hashed requirements. Hermes uses its upstream frozen runtime lock plus a

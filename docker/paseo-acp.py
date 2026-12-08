@@ -317,11 +317,14 @@ def install(catalog, arch, only=None):
     target = TARGETS[arch]
     ROOT.mkdir(parents=True, exist_ok=True)
     result = []
-    selected = set(only.split(',')) if only else None
+    if only == 'none':
+        selected = set()
+    else:
+        selected = set(only.split(',')) if only else None
     if selected and selected - {a['id'] for a in catalog['agents']}:
         raise ValueError('Unknown agent in --only')
     for agent in catalog['agents']:
-        if selected and agent['id'] not in selected:
+        if selected is not None and agent['id'] not in selected:
             continue
         print(f"Installing ACP {agent['id']} {agent['version']} ({target})", flush=True)
         try:
@@ -371,7 +374,7 @@ def main():
     parser.add_argument('ids', nargs='*')
     parser.add_argument('--all', action='store_true')
     parser.add_argument('--arch', default=platform.machine(), choices=list(TARGETS))
-    parser.add_argument('--only', help='Build/debug subset of catalog IDs, comma separated')
+    parser.add_argument('--only', help='Build/debug subset of catalog IDs, comma separated, or none')
     args = parser.parse_args()
     if args.action == 'check-locks':
         check_locks(json.loads(LOCK.read_text()), json.loads(NATIVE.read_text()))
