@@ -97,7 +97,10 @@ COPY --chmod=755 docker/paseo-acp.py /usr/local/bin/paseo-acp
 # credentials. The next stage copies only artifacts, owned by root, not home/cache.
 FROM runtime-base AS agents-build
 ARG TARGETARCH
-ARG ACP_AGENTS=all
+# Native agents (Codex, Claude Code, Copilot, OpenCode, Pi) are always installed.
+# ACP catalog agents add ~9 GB when all are installed: default to none and opt in
+# with --build-arg ACP_AGENTS=all or a comma-separated list such as hermes,gemini.
+ARG ACP_AGENTS=none
 ENV PASEO_ACP_BIN=/opt/paseo-acp/bin \
     NPM_CONFIG_CACHE=/tmp/paseo-npm-cache \
     PATH=$PATH:/opt/paseo-acp/bin

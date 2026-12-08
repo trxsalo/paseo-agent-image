@@ -293,6 +293,23 @@ class AcpInstallerTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'unprivileged build'):
                 acp.install({'agents': []}, 'amd64')
 
+    def test_install_none_skips_every_catalog_agent(self):
+        catalog = {'agents': [{'id': 'gemini', 'version': '1'}, {'id': 'kimi', 'version': '1'}]}
+        with patch.object(acp.os, 'geteuid', return_value=1000, create=True), \
+                patch.object(acp, 'install_agent') as install_agent:
+            acp.install(catalog, 'amd64', 'none')
+        install_agent.assert_not_called()
+        self.assertEqual(json.loads((acp.ROOT / 'installed.json').read_text()), [])
+
+    def test_install_subset_still_installs_only_selected_agents(self):
+        catalog = {'agents': [{'id': 'gemini', 'version': '1'}, {'id': 'kimi', 'version': '1'}]}
+        receipt = {'id': 'gemini', 'status': 'installed'}
+        with patch.object(acp.os, 'geteuid', return_value=1000, create=True), \
+                patch.object(acp, 'install_agent', return_value=receipt) as install_agent:
+            acp.install(catalog, 'amd64', 'gemini')
+        self.assertEqual([call.args[0]['id'] for call in install_agent.call_args_list], ['gemini'])
+        self.assertEqual(json.loads((acp.ROOT / 'installed.json').read_text()), [receipt])
+
     def test_source_backend_uses_hashes_and_disables_implicit_dependency_install(self):
         backend = self.locked_dist(self.npm_fixture())['lock']
         checkout = acp.ROOT / 'source'
