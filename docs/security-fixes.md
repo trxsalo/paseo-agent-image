@@ -109,8 +109,6 @@ que la prueba ejercita el caso original. Las cinco CLIs npm nativas existentes
 conservan ejecutables compatibles con las rutas revisadas. El Dockerfile pasa
 `docker buildx build --check`; esto no equivale a completar el catálogo completo.
 
-Muse mantiene su mecanismo oficial de actualizaciones en el home: valida el
-binario contra el SHA-256 de su manifiesto publicado, pero la versión estable
-puede cambiar durante la ejecución. El wrapper rechaza root y su launcher se
-verifica con el hash fijado. Este mecanismo requiere confiar en el servicio de
-distribución de Muse y no equivale a una versión binaria congelada en la imagen.
+Muse se retiró de la imagen el 2026-12-08: su launcher se publicaba en una URL
+sin versión y cada actualización de Meta rompía la verificación del hash fijado
+durante el build. Las menciones anteriores a Muse describen el estado previo.

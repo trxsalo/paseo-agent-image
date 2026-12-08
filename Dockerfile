@@ -9,7 +9,6 @@ RUN test "$(paseo --version)" = "0.15.3"
 ARG OMP_VERSION=18.12.6
 ARG ANTIGRAVITY_VERSION=1.4.4
 ARG ANTIGRAVITY_BUILD_ID=4783783166214144
-ARG MUSE_LAUNCHER_SHA256=c6db294799a190ca380da274beb3b9c0e160e0da9681a3d364ce8b0e5fa3a4bc
 
 # Install native, architecture-specific provider CLIs from checksum-verified releases.
 ARG TARGETARCH
@@ -58,17 +57,6 @@ RUN set -eux; \
     install -m 0755 "/tmp/gh/$gh_dir/bin/gh" /usr/local/bin/gh; \
     install -m 0644 "/tmp/gh/$gh_dir/LICENSE" /usr/local/share/licenses/gh/LICENSE; \
     rm -rf /tmp/gh.tar.gz /tmp/gh
-
-# Install Meta's hash-pinned launcher; a small wrapper copies it into the
-# service user's writable persistent home so its binary/update state can live
-# there, rather than baking a several-hundred-megabyte binary into each image.
-RUN set -eux; \
-    mkdir -p /usr/local/share; \
-    curl --fail --silent --show-error --location --max-redirs 3 --proto '=https' --proto-redir '=https' --tlsv1.2 \
-      https://api.meta.ai/muse-launcher.sh --output /usr/local/share/paseo-muse-launcher.sh; \
-    printf '%s  %s\n' "$MUSE_LAUNCHER_SHA256" /usr/local/share/paseo-muse-launcher.sh | sha256sum --check -; \
-    chmod 0644 /usr/local/share/paseo-muse-launcher.sh; \
-    bash -n /usr/local/share/paseo-muse-launcher.sh
 
 # ACP catalog snapshot: isolated npm/Python environments and native Linux agents.
 # Pin the catalog in source; image builds never fetch a moving registry index.
@@ -136,7 +124,6 @@ ENV PATH=$PATH:/opt/paseo-acp/bin
 # provider auth/config state at startup, then delegate to Paseo's original init.
 COPY --chmod=755 docker/paseo-agent-config-permissions.sh /usr/local/bin/paseo-agent-config-permissions
 COPY --chmod=644 docker/paseo-repair-permissions.py /usr/local/libexec/paseo-repair-permissions.py
-COPY --chmod=755 docker/paseo-muse-launcher.sh /usr/local/bin/muse
 COPY --chmod=755 tests/smoke-provider-binaries.sh /usr/local/bin/paseo-provider-smoke
 COPY --chmod=755 tests/verify_service_identity.sh /tmp/paseo-verify-identity.sh
 RUN set -eux; \

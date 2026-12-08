@@ -28,16 +28,12 @@ jobs:
       - name: Validate permission entrypoint syntax
         run: |
           sh -n docker/paseo-agent-config-permissions.sh
-          sh -n docker/paseo-muse-launcher.sh
 
       - name: Validate provider smoke-test syntax
         run: sh -n tests/smoke-provider-binaries.sh
 
       - name: Test persistent CLI permission repair
         run: sudo python3 tests/test_permissions_entrypoint.py
-
-      - name: Test Muse launcher staging
-        run: python3 tests/test_muse_launcher_wrapper.py
 
       - name: Test ACP installation and config handling
         run: python3 -m unittest discover -s tests -p 'test_acp_installer.py'
